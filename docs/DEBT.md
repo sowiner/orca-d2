@@ -7,3 +7,4 @@
 - [ ] 節點字色不自動依 `style.fill` 對比（D2 實測：深色主題 `fill: "#FFFFFF"` 文字仍 `#CDD6F4`，無法閱讀）；改用 D2 原生 `style.font-color`，不做 SVG 後處理 ｜ 風險：白底節點字不可讀 ｜ 觸發：若要 previewer 自動對比，需在 worker 依 fill 亮度改 SVG text fill（需幾何對應，脆弱）
 - [ ] Orca 是否真的打包 pyright 未確認：單詞邊界掃 app.asar 與 unpacked out 皆 0（先前 28 筆為 `copyright` 子字串假陽性），只確認 LSP client 資產存在 ｜ 風險：對內建 LSP 支援語言判斷錯誤 ｜ 觸發：要宣稱內建有哪些語言伺服器前，先找到 server 實際位置
 - [ ] tool bar 按鈕、滾輪縮放、拖曳平移未以自動化實測（`shot --act` 需視窗隱藏/最小化，實際視窗可見時拒絕；wheel 也無法經 act 送出）；僅確認預設 Fit 狀態 PNG 正常 ｜ 風險：實際縮放/捲動交互可能有邊界問題 ｜ 觸發：在 Orca 開啟 sample.d2 的 D2 Preview 手動點 + / Fit / 1:1、滾輪、拖曳
+- [ ] Orca 按鈕文字「試用」改為「開啟」目前直接改本機 `Orca.app` 的 `zh-Hant-*.json`（`auto.components.settings.pluginInstallAction.tryIt`），未送上游 `stablyai/orca`；Orca 更新會覆蓋且 `codesign -v` 會失敗（a sealed resource is missing or invalid） ｜ 風險：更新後回退、簽章驗證失敗 ｜ 觸發：Orca 更新後按鈕變回「試用」，或要發上游 PR 時改 `src/renderer/src/i18n/locales/zh-Hant.json`
