@@ -1,23 +1,21 @@
 # D2 Lang
 
-Orca plugin for `.d2` files. Editing uses Orca's built-in Source editor, with syntax highlighting from the bundled TextMate grammar (`syntaxes/`) and comment/bracket/auto-close behavior from `language-configuration.json`. A read-only rendered view (`D2 Preview`) is offered in the editor tab's view toggle beside Source.
+用於 `.d2` 檔案的 Orca 外掛。編輯時使用 Orca 內建的 Source 編輯器，語法醒目提示由隨附的 TextMate 語法檔（`syntaxes/`）提供，註解、括號與自動閉合行為來自 `language-configuration.json`。編輯器分頁的檢視切換中提供唯讀的渲染檢視（`D2 Preview`），與 Source 並列。
 
-The previewer is a sandboxed frame; `worker/main.ts` (trusted-worker) runs the local `d2` CLI (`d2 -` from stdin, `--theme 0` light / `200` dark) and returns SVG over `plugin.request('d2.render')`. The binary is looked up from `D2_PATH`, then `d2` on `PATH`, `~/go/bin/d2`, `/opt/homebrew/bin/d2`, `/usr/local/bin/d2`. Render errors from d2 are shown in the preview pane. The toolbar has zoom out/in, a percent readout, Fit (whole diagram in the pane, aspect ratio kept, centered) and 1:1 (natural D2 size). Mouse wheel zooms around the pointer; dragging pans when the diagram overflows.
+預覽器在沙箱框架中呈現；`worker/main.ts`（trusted-worker）執行本機 `d2` 命令列工具（`d2 -` 從標準輸入讀取，`--theme 0` 淺色／`200` 深色），透過 `plugin.request('d2.render')` 回傳 SVG。二進位檔依序從 `D2_PATH`、`PATH` 上的 `d2`、`~/go/bin/d2`、`/opt/homebrew/bin/d2`、`/usr/local/bin/d2` 尋找。d2 的渲染錯誤會顯示在預覽面板。工具列有縮小、放大、比例顯示、Fit（整張圖放入面板，維持長寬比並置中）與 1:1（D2 原始大小）。滑鼠滾輪以指標為中心縮放；圖超出面板時可拖曳平移。
 
-`orca plugin test .` runs `editor/sync.test.ts` (document merge) and `worker/main.test.ts` (render contract against a stub `d2`); `orca plugin check .` statically checks the custom editor. `orca plugin shot <plugin-key> --editor <file>` saves a PNG of the preview. Loading needs approval for trusted-worker: `orca plugin dev watch .` prints the access and the `--approve` fingerprint.
+`orca plugin test .` 執行 `editor/sync.test.ts`（文件合併）與 `worker/main.test.ts`（以 stub `d2` 測試渲染契約）；`orca plugin check .` 靜態檢查自訂編輯器。`orca plugin shot <plugin-key> --editor <file>` 將預覽畫面存成 PNG。載入 trusted-worker 需要核准：`orca plugin dev watch .` 會印出存取權限與 `--approve` 指紋。
 
-Node label color follows D2's theme; for explicit `style.fill`, set `style.font-color` (D2 does not auto-contrast labels against a fill).
+節點標籤顏色跟隨 D2 主題；若明確設定 `style.fill`，請一併設定 `style.font-color`（D2 不會依填色自動調整標籤對比）。
 
-Orca's built-in Source editor has a Monaco LSP client, but the plugin manifest has no LSP/completion contribution, so `.d2` gets no LSP diagnostics from Orca. The `d2` CLI ships its own `d2 lsp` command; wiring it would need an Orca contribution point that does not exist yet.
+Orca 內建的 Source 編輯器有 Monaco LSP client，但外掛 manifest 沒有宣告 LSP／補全貢獻點，因此 Orca 不會為 `.d2` 提供 LSP 診斷。`d2` 命令列工具內建 `d2 lsp` 指令；若要接上，需要 Orca 目前尚未提供的貢獻點。
 
-## Develop
+## 開發
 
 ```sh
 orca plugin validate .
-orca plugin dev watch .    # loads this folder into Orca and prints its logs and reloads; Ctrl-C unloads it
+orca plugin dev watch .    # 將此資料夾載入 Orca，印出日誌並重新載入；按 Ctrl-C 卸載
 orca plugin shot . --editor sample.d2
 ```
 
-Orca names the publisher after where the plugin is installed from: the GitHub or GitLab owner of
-its repository, or `local` for a folder. See
-https://github.com/stablyai/orca/blob/main/docs/reference/plugin-authoring.md.
+Orca 依外掛的安裝來源決定發行者名稱：GitHub 或 GitLab 上儲存庫的擁有者，或資料夾的 `local`。詳見 https://github.com/stablyai/orca/blob/main/docs/reference/plugin-authoring.md。
