@@ -2,7 +2,7 @@
   "manifestVersion": 2,
   "id": "d2lang",
   "name": "D2 Lang",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "description": "D2 diagram preview and syntax highlighting for .d2 files.",
   "engines": {
     "orca": ">=1.4.248"

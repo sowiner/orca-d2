@@ -1,5 +1,7 @@
 # Debt
 
+- [ ] animated connections 縮放閃爍修正僅以 Chromium 模擬（tight mask 2.5x FPS 52→61）與 Orca 靜態 shot 驗證 ｜ 風險：Orca 實際縮放視窗仍可能因版本差異閃爍 ｜ 觸發：在 Orca 開啟含 `icon.style.animated` 的圖並放大後仍見閃爍
+
 - [ ] 淺色主題未拍 shot 實證（Orca 視窗可見時 `--theme light` 不重繪，維持深色）；worker 的 light→theme 0 有單元測試，frame 端以 `html.dark` class 判斷 ｜ 風險：淺色配色未實看 ｜ 觸發：Orca 視窗最小化或隱藏時跑 `orca plugin shot . --editor sample.d2 --theme light`
 - [ ] SVG 回應受 plugin.request 1 MiB 上限；含大量圖示/圖片的圖會失敗（顯示 worker 錯誤）｜ 風險：大圖無法預覽 ｜ 觸發：真有 >1 MiB SVG 需求時改走 storage 或 image 檔案
 - [ ] D2 語法高亮未在 Orca 實拍確認（僅 validate + JSON 解析）；語法規則為精簡版，未涵蓋所有 shape/屬性關鍵字 ｜ 風險：部分語法未上色 ｜ 觸發：實際開 `.d2` 看 Source 配色或補規則時

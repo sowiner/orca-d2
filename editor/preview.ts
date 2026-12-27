@@ -23,6 +23,36 @@ style.textContent = `
 `
 document.head.append(style)
 
+const ANIMATION_PAD = 24
+
+/** Copies each referenced mask with its region clipped to the element it masks. */
+function tightenMasks(svg: SVGSVGElement | null): void {
+  if (!svg) return
+  const masks = new Map([...svg.querySelectorAll('mask')].map((mask) => [mask.id, mask]))
+  let count = 0
+  for (const element of svg.querySelectorAll<SVGGraphicsElement>('[mask]')) {
+    const ref = /^url\(#(.+)\)$/.exec(element.getAttribute('mask') ?? '')
+    const source = ref && masks.get(ref[1])
+    if (!source) continue
+    const path = element.tagName === 'g' && element.querySelector<SVGPathElement>('path[id$="-path"]')
+    let box: DOMRect
+    try {
+      box = (path || element).getBBox()
+    } catch {
+      continue
+    }
+    if (!box.width && !box.height) continue
+    const mask = source.cloneNode(true) as SVGMaskElement
+    mask.id = `${source.id}-tight-${count++}`
+    mask.setAttribute('x', String(box.x - ANIMATION_PAD))
+    mask.setAttribute('y', String(box.y - ANIMATION_PAD))
+    mask.setAttribute('width', String(box.width + ANIMATION_PAD * 2))
+    mask.setAttribute('height', String(box.height + ANIMATION_PAD * 2))
+    source.parentNode?.insertBefore(mask, source.nextSibling)
+    element.setAttribute('mask', `url(#${mask.id})`)
+  }
+}
+
 export function createPreview(target: HTMLElement): Preview {
   target.classList.add('d2-shell')
 
@@ -119,6 +149,10 @@ export function createPreview(target: HTMLElement): Preview {
         'preserveAspectRatio="xMinYMin meet"',
         'preserveAspectRatio="xMidYMid meet"'
       )
+      // D2's masks cover the whole diagram. Applied to one connection, Chromium
+      // rasters that mask at the full zoomed diagram size every animation frame,
+      // which flickers once the result passes the GPU texture limit.
+      tightenMasks(canvas.querySelector('svg'))
       if (first) setFit()
       else layout()
     } else {
