@@ -1,0 +1,39 @@
+{
+  "manifestVersion": 2,
+  "id": "d2lang",
+  "name": "D2 Lang",
+  "version": "0.1.0",
+  "description": "D2 diagram preview and syntax highlighting for .d2 files.",
+  "engines": {
+    "orca": ">=1.4.248"
+  },
+  "execution": "trusted-worker",
+  "pluginApi": 1,
+  "main": "worker/main.ts",
+  "contributes": {
+    "syntaxes": [
+      {
+        "id": "d2",
+        "title": "D2",
+        "scopeName": "source.d2",
+        "path": "syntaxes/d2.tmLanguage.json",
+        "configuration": "syntaxes/language-configuration.json",
+        "extensions": [
+          ".d2"
+        ]
+      }
+    ],
+    "customEditors": [
+      {
+        "id": "d2-previewer",
+        "title": "D2 Preview",
+        "extensions": [
+          ".d2"
+        ],
+        "entry": "editor/previewer.ts",
+        "priority": "option",
+        "frame": "isolated"
+      }
+    ]
+  }
+}

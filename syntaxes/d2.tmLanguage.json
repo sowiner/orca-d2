@@ -1,0 +1,57 @@
+{
+  "name": "D2",
+  "scopeName": "source.d2",
+  "patterns": [
+    { "include": "#comments" },
+    { "include": "#strings" },
+    { "include": "#connections" },
+    { "include": "#keywords" },
+    { "include": "#numbers" }
+  ],
+  "repository": {
+    "comments": {
+      "patterns": [
+        { "name": "comment.line.number-sign.d2", "match": "#.*$" },
+        { "name": "comment.line.double-slash.d2", "match": "//.*$" },
+        { "name": "comment.block.d2", "begin": "/\\*", "end": "\\*/" }
+      ]
+    },
+    "strings": {
+      "patterns": [
+        { "name": "string.quoted.triple.d2", "begin": "\"\"\"", "end": "\"\"\"" },
+        {
+          "name": "string.quoted.double.d2",
+          "begin": "\"",
+          "end": "\"",
+          "patterns": [{ "name": "constant.character.escape.d2", "match": "\\\\." }]
+        }
+      ]
+    },
+    "connections": {
+      "patterns": [{ "name": "keyword.operator.connection.d2", "match": "<->|<--|-->|->|<-|--|<>" }]
+    },
+    "keywords": {
+      "patterns": [
+        {
+          "name": "keyword.control.d2",
+          "match": "\\b(direction|layers|scenarios|steps|classes|class|vars|import|title|description|grid|board)\\b"
+        },
+        {
+          "name": "support.type.property-name.d2",
+          "match": "\\b(shape|icon|near|label|style|link|tooltip|width|height|constraint|code|markdown|latex|image|sql_table|sql_row)\\b(?=\\s*:)"
+        },
+        {
+          "name": "support.type.property-name.css.d2",
+          "match": "\\b(fill|stroke|stroke-width|stroke-dash|font-color|font-size|font|bold|italic|underline|opacity|shadow|multiple|3d|border-radius|filled|double-border|text-transform)\\b(?=\\s*:)"
+        },
+        {
+          "name": "support.constant.d2",
+          "match": "\\b(rectangle|circle|oval|diamond|hexagon|cylinder|cloud|queue|package|person|parallelogram|document|step|callout|stored_data|text|dot|h)\\b"
+        }
+      ]
+    },
+    "numbers": {
+      "patterns": [{ "name": "constant.numeric.d2", "match": "\\b\\d+(?:\\.\\d+)?(?:px|%)?\\b" }]
+    }
+  }
+}
