@@ -1,0 +1,13 @@
+direction: down
+
+n0: "draw" { link: "loc:editor/preview.ts:277" }
+n1: "tightenMasks" { link: "loc:editor/preview.ts:54" }
+n2: "layout" { link: "loc:editor/preview.ts:244" }
+n3: "setFit" { link: "loc:editor/preview.ts:250" }
+n4: "fitZoom" { link: "loc:editor/preview.ts:239" }
+
+n0 -> n1
+n0 -> n2
+n0 -> n3
+n3 -> n4
+n3 -> n2

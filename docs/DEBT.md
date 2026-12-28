@@ -1,5 +1,12 @@
 # Debt
 
+- [ ] `scripts/callgraph.mjs` 產出的 `.d2` 是快照，程式行號變動後 loc 連結會指到舊行（實例：`draw` 曾 203 行，改完變 277 行）｜ 風險：點節點看到別的函式片段 ｜ 觸發：改過圖中任一函式後，在該 repo 先 `codegraph sync` 再重跑 script
+
+- [ ] click-to-source 未在 Orca 實機點擊驗證（僅 worker 單元測試，及 `d2` 證實 `link:` 輸出 `<a href>`）｜ 風險：隔離 iframe 的連結攔截或 `workspace.list`/`editor.open` 呼叫可能與假設有出入 ｜ 觸發：在 Orca 開含 `loc:` 連結的 `.d2`，實點節點與 Open in editor 確認
+- [ ] `editor.open` 無行號參數，只開到檔首 ｜ 風險：從片段跳編輯器不是精準該行 ｜ 觸發：Orca host API 加入 line 參數時補傳
+- [ ] `loc:` 路徑解析是啟發式（focused workspace 優先，其次最長根目錄）；同 repo 多 worktree 且焦點不在圖檔所在 workspace 時可能取錯 ｜ 風險：顯示另一 worktree 的原始碼片段 ｜ 觸發：使用者回報片段來自非預期 worktree
+- [ ] `skills/codegraph-d2/SKILL.md` 無法由插件貢獻（manifest `contributes.skills` 仍保留），需手動掛載或複製到 agent 的 skills 目錄 ｜ 風險：agent 不會自動載入此 skill ｜ 觸發：Orca 開放 skills 貢獻格式，或要對外發佈 skill
+
 - [ ] animated connections 縮放閃爍修正僅以 Chromium 模擬（tight mask 2.5x FPS 52→61）與 Orca 靜態 shot 驗證 ｜ 風險：Orca 實際縮放視窗仍可能因版本差異閃爍 ｜ 觸發：在 Orca 開啟含 `icon.style.animated` 的圖並放大後仍見閃爍
 
 - [ ] 淺色主題未拍 shot 實證（Orca 視窗可見時 `--theme light` 不重繪，維持深色）；worker 的 light→theme 0 有單元測試，frame 端以 `html.dark` class 判斷 ｜ 風險：淺色配色未實看 ｜ 觸發：Orca 視窗最小化或隱藏時跑 `orca plugin shot . --editor sample.d2 --theme light`
